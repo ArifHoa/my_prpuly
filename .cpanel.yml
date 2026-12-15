@@ -1,0 +1,4 @@
+---
+deployment:
+  tasks:
+    - /bin/cp -f index.htm style.css script.js arif.png "$HOME/public_html/"
