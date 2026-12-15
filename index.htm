@@ -1,0 +1,2007 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Arif Hossain - Web Developer Portfolio. HTML, CSS, JavaScript, React, PHP and WordPress.">
+<meta name="author" content="Arif Hossain">
+<title>Arif Hossain | Web Developer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+/* =========================
+   GLOBAL & THEME
+========================= */
+:root {
+    --bg: #080b14;
+    --bg-secondary: #101522;
+    --card: rgba(255,255,255,0.045);
+    --card-hover: rgba(255,255,255,0.075);
+    --text: #f3f5ff;
+    --muted: #9ba5bb;
+    --primary: #8b5cf6;
+    --secondary: #22d3ee;
+    --border: rgba(255,255,255,0.09);
+    --shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+
+body.light {
+    --bg: #f5f7ff;
+    --bg-secondary: #eaf0ff;
+    --card: rgba(255,255,255,0.8);
+    --card-hover: #fff;
+    --text: #171b2d;
+    --muted: #657087;
+    --primary: #6d4aff;
+    --secondary: #0891b2;
+    --border: rgba(20,30,60,0.1);
+    --shadow: 0 20px 60px rgba(60,70,120,0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    transition: background .3s, color .3s;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Outfit', sans-serif;
+    line-height: 1.25;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+.gradient-text {
+    background: linear-gradient(110deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.section {
+    padding: 100px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-title .eyebrow {
+    color: var(--secondary);
+    font-size: 13px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.section-title h2 {
+    font-size: clamp(30px, 5vw, 44px);
+    margin-top: 12px;
+}
+
+.section-title p {
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 23px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: .3s;
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    color: white;
+    background: linear-gradient(120deg, #7c3aed, #4f46e5);
+    box-shadow: 0 8px 25px rgba(124,58,237,.25);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(124,58,237,.4);
+}
+
+.btn-outline {
+    border-color: var(--border);
+    background: var(--card);
+}
+
+.btn-outline:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    transition: .3s;
+}
+
+.card:hover {
+    background: var(--card-hover);
+    border-color: rgba(139,92,246,.4);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(8,11,20,.75);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+body.light .navbar {
+    background: rgba(245,247,255,.85);
+}
+
+.nav-inner {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+}
+
+.nav-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.icon-btn {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--text);
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+}
+
+.menu-btn {
+    display: none;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 110px;
+    position: relative;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    background: rgba(124,58,237,.12);
+    filter: blur(110px);
+    border-radius: 50%;
+    top: 15%;
+    left: -100px;
+    pointer-events: none;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 13px;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    background: var(--card);
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+.availability i {
+    color: #22c55e;
+    font-size: 9px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 70px);
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.hero h2 {
+    font-size: clamp(21px, 3vw, 30px);
+    color: var(--muted);
+    margin: 15px 0;
+    font-weight: 500;
+}
+
+.hero-description {
+    max-width: 570px;
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.social-links a {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    transition: .3s;
+}
+
+.social-links a:hover {
+    color: var(--primary);
+    transform: translateY(-4px);
+    border-color: var(--primary);
+}
+
+.hero-visual {
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.profile-card {
+    width: min(350px, 100%);
+    padding: 30px;
+    text-align: center;
+    position: relative;
+}
+
+.avatar {
+    width: 145px;
+    height: 145px;
+    margin: -10px auto 22px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #7c3aed, #06b6d4);
+    font-size: 52px;
+    font-weight: 800;
+    font-family: 'Outfit';
+    color: white;
+    border: 5px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--primary), 0 15px 50px rgba(124,58,237,.3);
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    margin: -25px auto 2px;
+    display: block;
+    object-fit: cover;
+    object-position: center 50%;
+    border-radius: 50%;
+}
+
+.profile-card h3 {
+    font-size: 25px;
+}
+
+.profile-card p {
+    color: var(--muted);
+    margin: 7px 0 20px;
+}
+
+.profile-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.tag {
+    font-size: 12px;
+    padding: 7px 12px;
+    background: rgba(139,92,246,.1);
+    color: var(--primary);
+    border-radius: 50px;
+    border: 1px solid rgba(139,92,246,.15);
+}
+
+/* =========================
+   ABOUT
+========================= */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.about-card {
+    padding: 30px;
+}
+
+.about-card h3 {
+    margin-bottom: 18px;
+    font-size: 23px;
+}
+
+.about-card p {
+    color: var(--muted);
+}
+
+.info-list {
+    display: grid;
+    gap: 15px;
+}
+
+.info-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.info-item i {
+    color: var(--primary);
+    margin-top: 5px;
+    width: 20px;
+}
+
+.info-item span {
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+/* =========================
+   SKILLS
+========================= */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.skill-card {
+    padding: 25px 18px;
+    text-align: center;
+}
+
+.skill-icon {
+    font-size: 35px;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.skill-card h3 {
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =========================
+   SERVICES
+========================= */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.service-card {
+    padding: 30px;
+}
+
+.service-card i {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: rgba(139,92,246,.12);
+    color: var(--primary);
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =========================
+   PROJECTS
+========================= */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.project-card {
+    overflow: hidden;
+}
+
+.project-cover {
+    height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: linear-gradient(135deg, #151b35, #32205b, #102d46);
+    overflow: hidden;
+}
+
+.project-cover::before,
+.project-cover::after {
+    content: "";
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    position: absolute;
+    background: rgba(139,92,246,.25);
+    filter: blur(30px);
+}
+
+.project-cover::after {
+    background: rgba(34,211,238,.2);
+    right: -50px;
+    bottom: -70px;
+}
+
+.project-cover i {
+    font-size: 65px;
+    color: white;
+    z-index: 1;
+}
+
+.project-content {
+    padding: 25px;
+}
+
+.project-content h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.project-content p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.project-tech {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.project-tech span {
+    background: var(--bg-secondary);
+    color: var(--muted);
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+.project-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.project-links a {
+    font-size: 13px;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.project-links a:hover {
+    color: var(--secondary);
+}
+
+/* =========================
+   EDUCATION & EXPERIENCE
+========================= */
+.timeline {
+    max-width: 800px;
+    margin: auto;
+    position: relative;
+}
+
+.timeline-item {
+    padding: 25px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.timeline-item .date {
+    font-size: 13px;
+    color: var(--secondary);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.timeline-item h3 {
+    margin-bottom: 8px;
+}
+
+.timeline-item p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =========================
+   CERTIFICATES
+========================= */
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.cert-card {
+    padding: 25px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.cert-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    border-radius: 15px;
+    background: rgba(139,92,246,.12);
+    display: grid;
+    place-items: center;
+    color: var(--primary);
+    font-size: 22px;
+}
+
+.cert-card h3 {
+    margin-bottom: 6px;
+}
+
+.cert-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.cert-card a {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* =========================
+   CONTACT
+========================= */
+.contact-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 25px;
+}
+
+.contact-info {
+    padding: 30px;
+}
+
+.contact-info h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.contact-info > p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.contact-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.contact-item i {
+    color: var(--primary);
+    font-size: 18px;
+    width: 22px;
+    margin-top: 5px;
+}
+
+.contact-item small {
+    color: var(--muted);
+    display: block;
+}
+
+.contact-item span {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.contact-form {
+    padding: 30px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    background: var(--bg-secondary);
+    color: var(--text);
+    border-radius: 12px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(139,92,246,.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+.contact-form .btn {
+    width: 100%;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 0;
+    text-align: center;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+footer .social-links {
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.back-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 50;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: .3s;
+}
+
+.back-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 950px) {
+    .nav-links {
+        gap: 16px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .hero-grid {
+        gap: 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    .menu-btn {
+        display: grid;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 15px 5%;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 13px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons,
+    .social-links {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        margin-top: 25px;
+    }
+
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cert-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 75px 0;
+    }
+}
+
+@media (max-width: 500px) {
+    .container {
+        width: 92%;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .profile-card {
+        padding: 23px;
+    }
+
+    .about-card,
+    .contact-info,
+    .contact-form {
+        padding: 22px;
+    }
+
+    .cert-card {
+        padding: 20px;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .section-title {
+        margin-bottom: 35px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+<header class="navbar">
+    <div class="container nav-inner">
+
+        <a href="#home" class="logo">
+            Arif<span>.</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#socials">Social Links</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+    </div>
+</header>
+
+<!-- =========================
+     HERO
+========================= -->
+<section class="hero" id="home">
+    <div class="container hero-grid">
+
+        <div class="hero-content reveal">
+
+            <div class="availability">
+                <i class="fa-solid fa-circle"></i>
+                Available for opportunities
+            </div>
+
+            <h1>
+                Hi, I'm <span class="gradient-text">Arif Hossain</span>
+            </h1>
+
+            <h2>Web Developer &amp; Creative Problem Solver</h2>
+
+            <p class="hero-description">
+                I build responsive, modern and user-friendly websites
+                using HTML, CSS, JavaScript, React, PHP and WordPress.
+                I love turning creative ideas into digital experiences.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">
+                    <i class="fa-solid fa-briefcase"></i>
+                    View My Work
+                </a>
+
+                <a href="https://drive.google.com/file/d/1GvHK2r0pe-6U7eu9D6MgqIhyo_ZpV9eW/view?usp=drive_link"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn btn-outline">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    My Resume
+                </a>
+            </div>
+
+            <div class="social-links">
+                <a href="https://github.com/ArifHoa"
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+
+                <a href="mailto:arifhossain113365@gmail.com"
+                   aria-label="Email">
+                    <i class="fa-solid fa-envelope"></i>
+                </a>
+
+                <a href="https://wa.me/8801870341485?s=t"
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+
+                <a href="https://x.com/arifhossai93139"
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="X">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+
+                <a href="https://www.linkedin.com/in/arif-hossain-176780245/"
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+
+                <a href="https://psmnt.shop/"
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="Personal website">
+                    <i class="fa-solid fa-globe"></i>
+                </a>
+            </div>
+
+        </div>
+
+        <div class="hero-visual reveal">
+            <div class="profile-card card">
+
+                <div class="avatar"><img src="arif.png" alt="Arif Hossain"></div>
+
+                <h3>Arif Hossain</h3>
+                <p>Web Developer</p>
+
+                <div class="profile-tags">
+                    <span class="tag">Frontend</span>
+                    <span class="tag">Backend</span>
+                    <span class="tag">WordPress</span>
+                </div>
+
+                <div style="margin-top:25px;color:var(--muted);font-size:14px">
+                    <i class="fa-solid fa-location-dot"
+                       style="color:var(--primary)"></i>
+                    Dhaka, Bangladesh
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- =========================
+     ABOUT
+========================= -->
+<section class="section" id="about">
+    <div class="container">
+
+        <div class="section-title reveal">
+            <span class="eyebrow">Discover Me</span>
+            <h2>About <span class="gradient-text">Me</span></h2>
+            <p>Learn a little more about who I am and what I do.</p>
+        </div>
+
+        <div class="about-grid">
+
+            <div class="about-card card reveal">
+                <h3>Who I Am</h3>
+
+                <p>
+                    I'm a passionate web developer who enjoys creating
+                    websites that are beautiful, functional and easy to use.
+                    I focus on clean code, responsive design and continuously
+                    improving my development skills.
+                </p>
+
+                <p style="margin-top:15px">
+                    My goal is to help individuals and businesses build
+                    a strong online presence through reliable and creative
+                    web solutions.
+                </p>
+            </div>
+
+            <div class="about-card card reveal">
+                <h3>Personal Information</h3>
+
+                <div class="info-list">
+
+                    <div class="info-item">
+                        <i class="fa-solid fa-user"></i>
+                        <span><strong>Name:</strong> Arif Hossain</span>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span><strong>Location:</strong> Dhaka, Bangladesh</span>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span><strong>Email:</strong>
+                            arifhossain113365@gmail.com</span>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <span><strong>Phone:</strong> +880 1870-341485</span>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fa-solid fa-code"></i>
+                        <span><strong>Profession:</strong> Web Developer</span>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================
+     SKILLS
+========================= -->
+<section class="section" id="skills">
+    <div class="container">
+
+        <div class="section-title reveal">
+            <span class="eyebrow">My Expertise</span>
+            <h2>Technical <span class="gradient-text">Skills</span></h2>
+            <p>Technologies and tools I work with.</p>
+        </div>
+
+        <div class="skills-grid">
+
+            <div class="skill-card card reveal">
+                <div class="skill-icon">
+                    <i class="fa-brands fa-html5"></i>
+                </div>
+                <h3>HTML5</h3>
+                <p>Semantic Web Structure</p>
+            </div>
+
+            <div class="skill-card card reveal">
+                <div class="skill-icon">
+                    <i class="fa-brands fa-css3-alt"></i>
+                </div>
+                <h3>CSS3</h3>
+                <p>Responsive & Modern UI</p>
+            </div>
+
+            <div class="skill-card card reveal">
+                <div class="skill-icon">
+                    <i class="fa-brands fa-js"></i>
+                </div>
+                <h3>JavaScript</h3>
+                <p>Interactive Web Apps</p>
+            </div>
+
+            <div class="skill-card card reveal">
+                <div class="skill-icon">
+                    <i class="fa-brands fa-react"></i>
+                </div>
+                <h3>React</h3>
+                <p>Component-Based UI</p>
+            </div>
+
+            <div class="skill-card card reveal">
+                <div class="skill-icon">
+                    <i class="fa-brands fa-php"></i>
+                </div>
+                <h3>PHP</h3>
+                <p>Server-Side Development</p>
+            </div>
+
+            <div class="skill-card card reveal">
+                <div class="skill-icon">
+                    <i class="fa-brands fa-wordpress"></i>
+                </div>
+                <h3>WordPress</h3>
+                <p>CMS & Website Development</p>
+            </div>
+
+            <div class="skill-card card reveal">
+                <div class="skill-icon">
+                    <i class="fa-brands fa-git-alt"></i>
+                </div>
+                <h3>Git</h3>
+                <p>Version Control</p>
+            </div>
+
+            <div class="skill-card card reveal">
+                <div class="skill-icon">
+                    <i class="fa-brands fa-github"></i>
+                </div>
+                <h3>GitHub</h3>
+                <p>Code Hosting & Collaboration</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================
+     SERVICES
+========================= -->
+<section class="section" id="services">
+    <div class="container">
+
+        <div class="section-title reveal">
+            <span class="eyebrow">What I Offer</span>
+            <h2>My <span class="gradient-text">Services</span></h2>
+            <p>Solutions I can provide for your business.</p>
+        </div>
+
+        <div class="services-grid">
+
+            <div class="service-card card reveal">
+                <i class="fa-solid fa-laptop-code"></i>
+                <h3>Web Development</h3>
+                <p>
+                    Modern websites built with clean code, responsive
+                    layouts and excellent user experience.
+                </p>
+            </div>
+
+            <div class="service-card card reveal">
+                <i class="fa-solid fa-mobile-screen"></i>
+                <h3>Responsive Design</h3>
+                <p>
+                    Websites that look great on desktop, tablet
+                    and mobile devices.
+                </p>
+            </div>
+
+            <div class="service-card card reveal">
+                <i class="fa-brands fa-wordpress"></i>
+                <h3>WordPress Development</h3>
+                <p>
+                    WordPress websites, customization, landing pages
+                    and content management solutions.
+                </p>
+            </div>
+
+            <div class="service-card card reveal">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <h3>E-commerce Websites</h3>
+                <p>
+                    Online store interfaces and shopping experiences
+                    for businesses and products.
+                </p>
+            </div>
+
+            <div class="service-card card reveal">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <h3>UI Improvement</h3>
+                <p>
+                    Improving website appearance, usability,
+                    layout and overall user experience.
+                </p>
+            </div>
+
+            <div class="service-card card reveal">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                <h3>Website Maintenance</h3>
+                <p>
+                    Website updates, troubleshooting,
+                    fixes and improvements.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================
+     PROJECTS
+========================= -->
+<section class="section" id="projects">
+    <div class="container">
+
+        <div class="section-title reveal">
+            <span class="eyebrow">My Work</span>
+            <h2>Featured <span class="gradient-text">Projects</span></h2>
+            <p>Some projects I have created.</p>
+        </div>
+
+        <div class="projects-grid">
+
+            <!-- PROJECT 1 -->
+            <article class="project-card card reveal">
+
+                <div class="project-cover">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </div>
+
+                <div class="project-content">
+                    <h3>E-Commerce Website</h3>
+
+                    <p>
+                        An online shopping website interface with a modern
+                        design and product-focused layout.
+                    </p>
+
+                    <div class="project-tech">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://steady-blancmange-573444.netlify.app"
+                           target="_blank" rel="noopener noreferrer">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            Live Demo
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PROJECT 2 -->
+            <article class="project-card card reveal">
+
+                <div class="project-cover">
+                    <i class="fa-solid fa-blog"></i>
+                </div>
+
+                <div class="project-content">
+                    <h3>Blog Website</h3>
+
+                    <p>
+                        A blog website with a clean layout for displaying
+                        articles and web content.
+                    </p>
+
+                    <div class="project-tech">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://inspiring-sherbet-348c7b.netlify.app"
+                           target="_blank" rel="noopener noreferrer">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            Live Demo
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PROJECT 3 -->
+            <article class="project-card card reveal">
+
+                <div class="project-cover">
+                    <i class="fa-brands fa-github"></i>
+                </div>
+
+                <div class="project-content">
+                    <h3>GitHub Projects</h3>
+
+                    <p>
+                        Explore my repositories, source code,
+                        experiments and development projects.
+                    </p>
+
+                    <div class="project-tech">
+                        <span>Development</span>
+                        <span>Git</span>
+                        <span>GitHub</span>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://github.com/ArifHoa"
+                           target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-github"></i>
+                            View GitHub
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================
+     SOCIAL LINKS
+========================= -->
+<section class="section" id="socials">
+    <div class="container">
+
+        <div class="section-title reveal">
+            <span class="eyebrow">Let's Connect</span>
+            <h2>My <span class="gradient-text">Social Links</span></h2>
+            <p>Find and follow me on social media.</p>
+        </div>
+
+        <div class="projects-grid">
+
+            <article class="project-card card reveal">
+                <div class="project-cover" style="background:linear-gradient(135deg,#1456b8,#1877f2,#56a5ff)">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </div>
+                <div class="project-content">
+                    <h3>Facebook</h3>
+                    <p>Connect with me on Facebook and see my latest updates.</p>
+                    <div class="project-links">
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            Visit Facebook
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card card reveal">
+                <div class="project-cover" style="background:linear-gradient(135deg,#9b0000,#ff0000,#ff5b5b)">
+                    <i class="fa-brands fa-youtube"></i>
+                </div>
+                <div class="project-content">
+                    <h3>YouTube</h3>
+                    <p>Watch my videos and subscribe to my YouTube channel.</p>
+                    <div class="project-links">
+                        <a href="https://www.youtube.com/@arifhossain4959" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            Visit YouTube
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card card reveal">
+                <div class="project-cover" style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)">
+                    <i class="fa-brands fa-instagram"></i>
+                </div>
+                <div class="project-content">
+                    <h3>Instagram</h3>
+                    <p>Follow me on Instagram for photos, stories and updates.</p>
+                    <div class="project-links">
+                        <a href="https://www.instagram.com/mdbabul121133?utm_source=qr&amp;dmpr=MWpwdjIyYnFoejJmZA==" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            Visit Instagram
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card card reveal">
+                <div class="project-cover" style="background:linear-gradient(135deg,#000,#333,#666)">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </div>
+                <div class="project-content">
+                    <h3>X</h3>
+                    <p>Follow me on X for my latest updates.</p>
+                    <div class="project-links">
+                        <a href="https://x.com/arifhossai93139" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            Visit X
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card card reveal">
+                <div class="project-cover" style="background:linear-gradient(135deg,#075985,#0891b2,#22d3ee)">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+                <div class="project-content">
+                    <h3>My Website</h3>
+                    <p>Visit my website to learn more about my work.</p>
+                    <div class="project-links">
+                        <a href="https://psmnt.shop/" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            Visit My Website
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card card reveal">
+                <div class="project-cover" style="background:linear-gradient(135deg,#06477b,#0a66c2,#38a3ff)">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </div>
+                <div class="project-content">
+                    <h3>LinkedIn</h3>
+                    <p>Connect with me on LinkedIn and view my professional profile.</p>
+                    <div class="project-links">
+                        <a href="https://www.linkedin.com/in/arif-hossain-176780245/" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            Visit LinkedIn
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card card reveal">
+                <div class="project-cover" style="background:linear-gradient(135deg,#128c7e,#25d366,#66e69a)">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <div class="project-content">
+                    <h3>WhatsApp</h3>
+                    <p>Send me a message directly on WhatsApp.</p>
+                    <div class="project-links">
+                        <a href="https://wa.me/8801870341485?s=t" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            Chat on WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================
+     EXPERIENCE
+========================= -->
+<section class="section" id="experience">
+    <div class="container">
+
+        <div class="section-title reveal">
+            <span class="eyebrow">My Journey</span>
+            <h2>Work <span class="gradient-text">Experience</span></h2>
+            <p>My professional journey in web development.</p>
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-item card reveal">
+                <div class="date">Web Development</div>
+                <h3>Independent Web Developer</h3>
+                <p>
+                    Working on personal projects, building websites,
+                    learning modern technologies and improving my
+                    development workflow.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================
+     EDUCATION
+========================= -->
+<section class="section" id="education">
+    <div class="container">
+
+        <div class="section-title reveal">
+            <span class="eyebrow">Academic Background</span>
+            <h2>Education &amp; <span class="gradient-text">Learning</span></h2>
+            <p>My educational and learning journey.</p>
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-item card reveal">
+                <div class="date">Education</div>
+                <h3>Academic Education</h3>
+                <p>
+                    Educational information can be updated here
+                    with your institution, degree and passing year.
+                </p>
+            </div>
+
+            <div class="timeline-item card reveal">
+                <div class="date">Professional Learning</div>
+                <h3>Web Development</h3>
+                <p>
+                    Learning and practicing HTML, CSS, JavaScript,
+                    React, PHP, WordPress and other web technologies.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================
+     CERTIFICATES
+========================= -->
+<section class="section" id="certificates">
+    <div class="container">
+
+        <div class="section-title reveal">
+            <span class="eyebrow">Achievements</span>
+            <h2>Certificates &amp; <span class="gradient-text">Credentials</span></h2>
+            <p>My certificates and professional documents.</p>
+        </div>
+
+        <div class="cert-grid">
+
+            <div class="cert-card card reveal">
+                <div class="cert-icon">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+
+                <div>
+                    <h3>Professional Certificate</h3>
+                    <p>View my certificate and credentials.</p>
+
+                    <a href="https://drive.google.com/file/d/1hpmTMjYpoTHVNIEV3KRbst3NKG_AaUpV/view?usp=drive_link"
+                       target="_blank" rel="noopener noreferrer">
+                        View Certificate
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="cert-card card reveal">
+                <div class="cert-icon">
+                    <i class="fa-solid fa-file-lines"></i>
+                </div>
+
+                <div>
+                    <h3>Resume / CV</h3>
+                    <p>View my resume and professional information.</p>
+
+                    <a href="https://drive.google.com/file/d/1GvHK2r0pe-6U7eu9D6MgqIhyo_ZpV9eW/view?usp=drive_link"
+                       target="_blank" rel="noopener noreferrer">
+                        View Resume
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================
+     CONTACT
+========================= -->
+<section class="section" id="contact">
+    <div class="container">
+
+        <div class="section-title reveal">
+            <span class="eyebrow">Let's Connect</span>
+            <h2>Contact <span class="gradient-text">Me</span></h2>
+            <p>Have a project or opportunity? Let's talk.</p>
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-info card reveal">
+                <h3>Get In Touch</h3>
+
+                <p>
+                    Feel free to contact me for projects,
+                    collaboration or job opportunities.
+                </p>
+
+                <div class="contact-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <small>Email</small>
+                        <span>arifhossain113365@gmail.com</span>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <small>Phone</small>
+                        <span>+880 1870-341485</span>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <div>
+                        <small>WhatsApp</small>
+                        <span>Chat with me</span>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <small>Location</small>
+                        <span>Dhaka, Bangladesh</span>
+                    </div>
+                </div>
+
+                <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:25px">
+
+                    <a href="https://wa.me/8801870341485?s=t"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn btn-primary">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        WhatsApp
+                    </a>
+
+                    <a href="mailto:arifhossain113365@gmail.com"
+                       class="btn btn-outline">
+                        <i class="fa-solid fa-envelope"></i>
+                        Email Me
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- Contact form opens the visitor's email app -->
+            <form class="contact-form card reveal" id="contactForm">
+
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name"
+                           placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Your Email</label>
+                    <input type="email" id="email"
+                           placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject"
+                           placeholder="Enter message subject" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message"
+                              placeholder="Write your message..."
+                              required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Send Message
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================
+     FOOTER
+========================= -->
+<footer>
+    <div class="container">
+
+        <a href="#home" class="logo">
+            Arif<span>.</span>
+        </a>
+
+        <div class="social-links">
+            <a href="https://github.com/ArifHoa"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="GitHub">
+                <i class="fa-brands fa-github"></i>
+            </a>
+
+            <a href="mailto:arifhossain113365@gmail.com"
+               aria-label="Email">
+                <i class="fa-solid fa-envelope"></i>
+            </a>
+
+            <a href="https://wa.me/8801870341485?s=t"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+
+            <a href="https://x.com/arifhossai93139"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="X">
+                <i class="fa-brands fa-x-twitter"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/arif-hossain-176780245/"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+
+            <a href="https://psmnt.shop/"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="Personal website">
+                <i class="fa-solid fa-globe"></i>
+            </a>
+        </div>
+
+        <p>
+            &copy; <span id="year"></span> Arif Hossain.
+            All rights reserved.
+        </p>
+
+        <p style="margin-top:5px">
+            Designed &amp; Developed with
+            <i class="fa-solid fa-heart" style="color:#ef4444"></i>
+        </p>
+
+    </div>
+</footer>
+
+<!-- Back to top -->
+<a href="#home" class="icon-btn back-top" id="backTop"
+   aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+</a>
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+<script>
+
+/* =========================
+   THEME TOGGLE
+========================= */
+const themeToggle = document.getElementById("themeToggle");
+const body = document.body;
+
+const savedTheme = localStorage.getItem("portfolio-theme");
+
+if (savedTheme === "light") {
+    body.classList.add("light");
+    themeToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+}
+
+themeToggle.addEventListener("click", () => {
+    body.classList.toggle("light");
+
+    const isLight = body.classList.contains("light");
+
+    themeToggle.innerHTML = isLight
+        ? '<i class="fa-solid fa-sun"></i>'
+        : '<i class="fa-solid fa-moon"></i>';
+
+    localStorage.setItem(
+        "portfolio-theme",
+        isLight ? "light" : "dark"
+    );
+});
+
+/* =========================
+   MOBILE MENU
+========================= */
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+
+    menuBtn.innerHTML = navLinks.classList.contains("open")
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    });
+});
+
+/* =========================
+   SCROLL REVEAL ANIMATION
+========================= */
+const revealElements = document.querySelectorAll(".reveal");
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+revealElements.forEach(element => observer.observe(element));
+
+/* =========================
+   BACK TO TOP
+========================= */
+const backTop = document.getElementById("backTop");
+
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 500) {
+        backTop.classList.add("show");
+    } else {
+        backTop.classList.remove("show");
+    }
+});
+
+/* =========================
+   DYNAMIC YEAR
+========================= */
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+/* =========================
+   CONTACT FORM
+========================= */
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const subject = document.getElementById("subject").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    const mailSubject = encodeURIComponent(subject);
+    const mailBody = encodeURIComponent(
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\n\nMessage:\n" + message
+    );
+
+    window.location.href =
+        "mailto:arifhossain113365@gmail.com" +
+        "?subject=" + mailSubject +
+        "&body=" + mailBody;
+});
+
+/* =========================
+   ACTIVE NAV LINK
+========================= */
+const sections = document.querySelectorAll("section[id]");
+const navItems = document.querySelectorAll(".nav-links a");
+
+window.addEventListener("scroll", () => {
+    let current = "";
+
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 150;
+
+        if (window.scrollY >= sectionTop) {
+            current = section.getAttribute("id");
+        }
+    });
+
+    navItems.forEach(link => {
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + current) {
+            link.classList.add("active");
+        }
+    });
+});
+
+</script>
+
+</body>
+</html>
