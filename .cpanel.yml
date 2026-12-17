@@ -2,6 +2,6 @@
 ---
 deployment:
   tasks:
-    - export DEPLOYPATH=$HOME/public_html/
+    - export DEPLOYPATH=$HOME/public_html/manik/
     - /bin/mkdir -p $DEPLOYPATH
     - /bin/cp -f index.htm style.css script.js arif.png $DEPLOYPATH
