@@ -524,7 +524,7 @@ body.light .navbar {
 ========================= */
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
 }
 
@@ -534,20 +534,7 @@ body.light .navbar {
     text-align: center;
     position: relative;
     overflow: hidden;
-    isolation: isolate;
-}
-
-.skill-card::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    top: 0;
-    left: 18px;
-    right: 18px;
-    height: 2px;
-    border-radius: 0 0 4px 4px;
-    background: linear-gradient(90deg, var(--primary), var(--secondary));
-    opacity: .75;
+    min-width: 0;
 }
 
 .skill-icon {
@@ -566,51 +553,36 @@ body.light .navbar {
     color: var(--primary);
     transform-style: preserve-3d;
     box-shadow:
-        0 9px 16px color-mix(in srgb, var(--primary) 18%, transparent),
-        inset 2px 2px 5px rgba(255, 255, 255, .14),
-        inset -3px -3px 6px rgba(0, 0, 0, .18);
+        0 6px 14px color-mix(in srgb, var(--primary) 18%, transparent),
+        inset 0 1px 0 rgba(255, 255, 255, .16);
     transition: color .3s ease, background .3s ease, box-shadow .3s ease;
-}
-
-.skill-icon::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 1px;
-    border: 1px solid color-mix(in srgb, var(--primary) 38%, transparent);
-    border-radius: inherit;
-    background: color-mix(in srgb, var(--primary) 42%, #111827);
-    box-shadow: 0 8px 10px rgba(0, 0, 0, .22);
-    transform: translate3d(0, 5px, -8px);
 }
 
 .skill-icon i {
     position: relative;
     z-index: 1;
     transform: translateZ(13px);
-    text-shadow:
-        1px 1px 0 color-mix(in srgb, var(--primary) 55%, #172033),
-        2px 2px 0 color-mix(in srgb, var(--primary) 38%, #172033),
-        0 5px 8px color-mix(in srgb, var(--primary) 34%, transparent);
+    text-shadow: 0 4px 8px color-mix(in srgb, var(--primary) 30%, transparent);
 }
 
 .skill-card:hover .skill-icon {
     color: var(--secondary);
     background: color-mix(in srgb, var(--secondary) 13%, var(--card));
     box-shadow:
-        0 13px 21px color-mix(in srgb, var(--secondary) 27%, transparent),
-        inset 2px 2px 5px rgba(255, 255, 255, .18),
-        inset -3px -3px 6px rgba(0, 0, 0, .16);
+        0 9px 18px color-mix(in srgb, var(--secondary) 24%, transparent),
+        inset 0 1px 0 rgba(255, 255, 255, .2);
 }
 
 .skill-card h3 {
     font-size: 17px;
     margin-bottom: 7px;
+    overflow-wrap: anywhere;
 }
 
 .skill-card p {
     color: var(--muted);
     font-size: 13px;
+    overflow-wrap: anywhere;
 }
 
 .skill-experience {
@@ -627,6 +599,7 @@ body.light .navbar {
     font-size: 11px;
     font-weight: 700;
     line-height: 1.2;
+    max-width: 100%;
 }
 
 .skill-experience i {
@@ -1040,6 +1013,11 @@ footer .social-links {
 
     .hero-visual {
         margin-top: 25px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
     }
 
     .about-grid,
