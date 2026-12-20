@@ -345,78 +345,73 @@ body.light .navbar {
     isolation: isolate;
 }
 
-.cube-stage {
+.galaxy-3d {
     position: absolute;
-    width: clamp(130px, 22.5vw, 270px);
-    height: clamp(130px, 22.5vw, 270px);
-    top: clamp(-132px, -11vw, -70px);
-    right: clamp(-70px, -6vw, -8px);
-    display: grid;
-    place-items: center;
+    width: 130px;
+    height: 130px;
+    top: -95px;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 30px auto;
+    perspective: 800px;
+    transform-style: preserve-3d;
     z-index: 0;
     pointer-events: none;
-    animation: cubeFloat 5s ease-in-out infinite;
+    animation: galaxyFloat 3s ease-in-out infinite;
 }
 
-.cube-halo {
-    position: absolute;
-    width: 82%;
-    height: 82%;
-    border-radius: 50%;
-    background: radial-gradient(circle, color-mix(in srgb, var(--primary) 30%, transparent), transparent 68%);
-    filter: blur(20px);
-    animation: haloPulse 4s ease-in-out infinite alternate;
-}
-
-.glass-cube {
-    width: clamp(80px, 13.33vw, 160px);
-    height: clamp(80px, 13.33vw, 160px);
-    position: relative;
-    transform-style: preserve-3d;
-    animation: cubeRotate 18s linear infinite;
-}
-
-.cube-face {
-    position: absolute;
-    inset: 0;
-    border: 1px solid color-mix(in srgb, var(--secondary) 62%, white);
-    background:
-        linear-gradient(90deg, transparent 48%, rgba(255,255,255,.2) 49%, transparent 51%),
-        linear-gradient(0deg, transparent 48%, rgba(255,255,255,.14) 49%, transparent 51%),
-        linear-gradient(135deg, color-mix(in srgb, var(--secondary) 12%, transparent), rgba(255,255,255,.035));
-    box-shadow: inset 0 0 18px color-mix(in srgb, var(--primary) 25%, transparent),
-                0 0 14px color-mix(in srgb, var(--secondary) 22%, transparent);
-    backdrop-filter: blur(2px);
-}
-
-.cube-face::before {
+.galaxy-3d::before {
     content: "";
     position: absolute;
-    inset: 12px;
-    border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
-    background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 12%, transparent), transparent 70%);
-    box-shadow: inset 0 0 14px color-mix(in srgb, var(--secondary) 18%, transparent);
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(168, 85, 247, .3), transparent 70%);
+    filter: blur(12px);
 }
 
-.cube-front { transform: translateZ(clamp(40px, 6.67vw, 80px)); }
-.cube-back { transform: rotateY(180deg) translateZ(clamp(40px, 6.67vw, 80px)); }
-.cube-right { transform: rotateY(90deg) translateZ(clamp(40px, 6.67vw, 80px)); }
-.cube-left { transform: rotateY(-90deg) translateZ(clamp(40px, 6.67vw, 80px)); }
-.cube-top { transform: rotateX(90deg) translateZ(clamp(40px, 6.67vw, 80px)); }
-.cube-bottom { transform: rotateX(-90deg) translateZ(clamp(40px, 6.67vw, 80px)); }
+.galaxy-core {
+    width: 45px;
+    height: 45px;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff, #e879ff, #7e22ce);
+    color: #fff;
+    font-size: 30px;
+    box-shadow: 0 0 20px #e879ff, 0 0 45px #a855f7;
+    animation: corePulse 2s ease-in-out infinite alternate;
+}
 
-.cube-core {
-    --cube-core-depth: clamp(44px, 7vw, 84px);
+.galaxy-ring {
     position: absolute;
-    width: clamp(22px, 3.83vw, 46px);
-    height: clamp(22px, 3.83vw, 46px);
-    left: 50%;
-    top: 50%;
-    border: 1px solid rgba(255,255,255,.8);
-    background: linear-gradient(135deg, var(--secondary), var(--primary));
-    box-shadow: 0 0 18px var(--primary), 0 0 38px color-mix(in srgb, var(--secondary) 65%, transparent);
-    transform: translate(-50%, -50%) translateZ(var(--cube-core-depth));
-    animation: corePulse 2.8s ease-in-out infinite alternate;
+    width: 110px;
+    height: 45px;
+    border: 3px solid #e879ff;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #e879ff;
+    transform-style: preserve-3d;
+}
+
+.ring-one {
+    animation: galaxyRotate 3s linear infinite;
+}
+
+.ring-two {
+    border-color: #a855f7;
+    transform: rotateX(65deg);
+    animation: galaxyRotateTwo 4s linear infinite;
+}
+
+.ring-three {
+    border-color: #22d3ee;
+    transform: rotateY(65deg);
+    animation: galaxyRotateThree 5s linear infinite;
 }
 
 .profile-card {
@@ -534,14 +529,78 @@ body.light .navbar {
 }
 
 .skill-card {
+    min-height: 220px;
     padding: 25px 18px;
     text-align: center;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.skill-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 18px;
+    right: 18px;
+    height: 2px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    opacity: .75;
 }
 
 .skill-icon {
-    font-size: 35px;
+    position: relative;
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 16px;
+    border: 1px solid color-mix(in srgb, var(--primary) 24%, transparent);
+    border-radius: 18px;
+    background: linear-gradient(145deg,
+        color-mix(in srgb, var(--primary) 20%, var(--card)),
+        color-mix(in srgb, var(--primary) 7%, var(--card)));
+    font-size: 27px;
     color: var(--primary);
-    margin-bottom: 15px;
+    transform-style: preserve-3d;
+    box-shadow:
+        0 9px 16px color-mix(in srgb, var(--primary) 18%, transparent),
+        inset 2px 2px 5px rgba(255, 255, 255, .14),
+        inset -3px -3px 6px rgba(0, 0, 0, .18);
+    transition: color .3s ease, background .3s ease, box-shadow .3s ease;
+}
+
+.skill-icon::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 1px;
+    border: 1px solid color-mix(in srgb, var(--primary) 38%, transparent);
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--primary) 42%, #111827);
+    box-shadow: 0 8px 10px rgba(0, 0, 0, .22);
+    transform: translate3d(0, 5px, -8px);
+}
+
+.skill-icon i {
+    position: relative;
+    z-index: 1;
+    transform: translateZ(13px);
+    text-shadow:
+        1px 1px 0 color-mix(in srgb, var(--primary) 55%, #172033),
+        2px 2px 0 color-mix(in srgb, var(--primary) 38%, #172033),
+        0 5px 8px color-mix(in srgb, var(--primary) 34%, transparent);
+}
+
+.skill-card:hover .skill-icon {
+    color: var(--secondary);
+    background: color-mix(in srgb, var(--secondary) 13%, var(--card));
+    box-shadow:
+        0 13px 21px color-mix(in srgb, var(--secondary) 27%, transparent),
+        inset 2px 2px 5px rgba(255, 255, 255, .18),
+        inset -3px -3px 6px rgba(0, 0, 0, .16);
 }
 
 .skill-card h3 {
@@ -552,6 +611,26 @@ body.light .navbar {
 .skill-card p {
     color: var(--muted);
     font-size: 13px;
+}
+
+.skill-experience {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 14px;
+    padding: 6px 10px;
+    border: 1px solid color-mix(in srgb, var(--secondary) 25%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--secondary) 9%, transparent);
+    color: var(--secondary);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.skill-experience i {
+    font-size: 10px;
 }
 
 /* =========================
@@ -990,15 +1069,19 @@ footer .social-links {
         width: 92%;
     }
 
-    .cube-stage {
+    .galaxy-3d {
         top: -82px;
         right: -4px;
         opacity: .72;
     }
 
     .skills-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr;
         gap: 12px;
+    }
+
+    .skill-card {
+        min-height: 0;
     }
 
     .services-grid {
@@ -1093,7 +1176,27 @@ body > footer {
 .project-cover i,
 .service-card > i,
 .skill-icon {
-    animation: iconFloat 4s ease-in-out infinite;
+    animation: none;
+    transform: perspective(650px) rotateX(7deg) rotateY(-9deg);
+    transition: transform .35s ease;
+}
+
+.skill-icon i {
+    animation: none;
+    transform-style: preserve-3d;
+    backface-visibility: visible;
+    transform-origin: center;
+}
+
+.skill-card:hover .skill-icon,
+.skill-card.is-rotating .skill-icon {
+    transform: perspective(650px) translateY(-4px) rotateX(0deg) rotateY(10deg);
+}
+
+.skill-card:hover .skill-icon i,
+.skill-card:active .skill-icon i,
+.skill-card.is-rotating .skill-icon i {
+    animation: skillGlyphSpin 1.5s ease-in-out 1;
 }
 
 .availability i {
@@ -1125,6 +1228,24 @@ body > footer {
     50% { transform: translateY(-6px); }
 }
 
+@keyframes skillGlyphSpin {
+    0% {
+        transform: translateZ(13px) rotateX(0deg) rotateY(0deg) scale(1);
+    }
+    20% {
+        transform: translateZ(24px) rotateX(10deg) rotateY(75deg) scale(1.65);
+    }
+    48% {
+        transform: translateZ(19px) rotateX(0deg) rotateY(180deg) scale(1.4);
+    }
+    76% {
+        transform: translateZ(14px) rotateX(-10deg) rotateY(280deg) scale(.72);
+    }
+    100% {
+        transform: translateZ(13px) rotateX(0deg) rotateY(360deg) scale(1);
+    }
+}
+
 @keyframes statusPulse {
     0%, 100% { opacity: 1; transform: scale(1); }
     50% { opacity: .45; transform: scale(.78); }
@@ -1135,24 +1256,29 @@ body > footer {
     50%, 100% { border-color: transparent; }
 }
 
-@keyframes cubeRotate {
-    from { transform: rotateX(-22deg) rotateY(0deg) rotateZ(0deg); }
-    to { transform: rotateX(338deg) rotateY(360deg) rotateZ(360deg); }
+@keyframes galaxyRotate {
+    from { transform: rotate(0deg) rotateX(65deg); }
+    to { transform: rotate(360deg) rotateX(65deg); }
 }
 
-@keyframes cubeFloat {
-    0%, 100% { transform: translateY(0) scale(.94); }
-    50% { transform: translateY(-10px) scale(1.06); }
+@keyframes galaxyRotateTwo {
+    from { transform: rotateX(65deg) rotateZ(0deg); }
+    to { transform: rotateX(65deg) rotateZ(360deg); }
 }
 
-@keyframes haloPulse {
-    from { opacity: .55; transform: scale(.88); }
-    to { opacity: .95; transform: scale(1.08); }
+@keyframes galaxyRotateThree {
+    from { transform: rotateY(65deg) rotateZ(0deg); }
+    to { transform: rotateY(65deg) rotateZ(360deg); }
+}
+
+@keyframes galaxyFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
 }
 
 @keyframes corePulse {
-    from { transform: translate(-50%, -50%) translateZ(var(--cube-core-depth)) scale(.84); }
-    to { transform: translate(-50%, -50%) translateZ(var(--cube-core-depth)) scale(1.12); }
+    from { transform: scale(.9); }
+    to { transform: scale(1.2); }
 }
 
 @keyframes portraitZoom {
@@ -1168,12 +1294,12 @@ body > footer {
     .project-cover i,
     .service-card > i,
     .skill-icon,
+    .skill-icon i,
     .availability i,
     .typing-role,
-    .cube-stage,
-    .cube-halo,
-    .glass-cube,
-    .cube-core,
+    .galaxy-3d,
+    .galaxy-core,
+    .galaxy-ring,
     .avatar img {
         animation: none !important;
     }

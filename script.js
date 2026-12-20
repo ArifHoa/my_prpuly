@@ -207,3 +207,31 @@ if (animatedRoleHeading && !reducedMotion) {
 
     animateRole();
 }
+
+/* Restart each skill icon animation on mouse hover or touch */
+const skillSpinTimers = new WeakMap();
+
+function playSkillIconSpin(card) {
+    card.classList.remove("is-rotating");
+    void card.offsetWidth;
+    card.classList.add("is-rotating");
+
+    window.clearTimeout(skillSpinTimers.get(card));
+    skillSpinTimers.set(card, window.setTimeout(() => {
+        card.classList.remove("is-rotating");
+    }, 1550));
+}
+
+document.querySelectorAll(".skill-card").forEach(card => {
+    card.addEventListener("pointerenter", event => {
+        if (event.pointerType === "mouse") {
+            playSkillIconSpin(card);
+        }
+    });
+
+    card.addEventListener("pointerdown", event => {
+        if (event.pointerType === "touch") {
+            playSkillIconSpin(card);
+        }
+    });
+});
